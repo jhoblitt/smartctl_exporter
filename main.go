@@ -167,9 +167,12 @@ var (
 	smartctlPowerModeCheck = kingpin.Flag("smartctl.powermode-check",
 		"Whether or not to check powermode before fetching data",
 	).Default("standby").String()
+	// Index fork (ix) only: on by default, because the prometheus-smartctl-exporter
+	// chart renders extraArgs as --key=value and so cannot pass a bare boolean
+	// flag, and the ix image ships smartctl 7.5, new enough for the log's JSON.
 	smartctlSCSIBackgroundScan = kingpin.Flag("smartctl.scsi-background-scan-log",
 		"Read the SCSI background scan results log (smartctl --log=background, requires smartctl >= 7.3). A SCSI device whose read of that log page fails, or with smartctl <= 7.5 that lacks it, sets bit 2 of the smartctl exit status",
-	).Default("false").Bool()
+	).Default("true").Bool()
 )
 
 // scanDevices uses smartctl to gather the list of available devices.
