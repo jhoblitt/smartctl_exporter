@@ -163,9 +163,12 @@ var (
 	smartctlPowerModeCheck = kingpin.Flag("smartctl.powermode-check",
 		"Whether or not to check powermode before fetching data",
 	).Default("standby").String()
+	// Index fork (ix) only: on by default, because the prometheus-smartctl-exporter
+	// chart renders extraArgs as --key=value and so cannot pass a bare boolean
+	// flag.
 	smartctlSSDStatistics = kingpin.Flag("smartctl.ata-ssd-statistics",
 		"Collect the ATA Solid State Device Statistics log using smartctl --log=devstat,7.",
-	).Default("false").Bool()
+	).Default("true").Bool()
 )
 
 // scanDevices uses smartctl to gather the list of available devices.
