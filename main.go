@@ -164,9 +164,12 @@ var (
 	smartctlPowerModeCheck = kingpin.Flag("smartctl.powermode-check",
 		"Whether or not to check powermode before fetching data",
 	).Default("standby").String()
+	// Index fork (ix) only: on by default, because the prometheus-smartctl-exporter
+	// chart renders extraArgs as --key=value and so cannot pass a bare boolean
+	// flag.
 	smartctlSataPhyLog = kingpin.Flag("smartctl.sata-phy-log",
 		"Read the SATA Phy Event Counters log of ATA devices (smartctl --log=sataphy, smartctl 7.0 or newer) and export it as smartctl_device_sata_phy_events_total. smartctl skips the log, without setting an exit status bit, on devices whose IDENTIFY data does not report support for it. A failed read of the log sets bit 2 of the smartctl exit status, which the exporter logs as a warning and reports in smartctl_device_smartctl_exit_status.",
-	).Default("false").Bool()
+	).Default("true").Bool()
 )
 
 // scanDevices uses smartctl to gather the list of available devices.
